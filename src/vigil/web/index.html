@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigil</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3 4 8v8c0 7 5.2 11.6 12 13 6.8-1.4 12-6 12-13V8L16 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="16" cy="15.5" r="4.2" fill="currentColor"/>
+    </svg>
+    <span class="name">Vigil</span>
+    <span class="tag">suspicious-login detection</span>
+  </div>
+  <div class="source"><span class="dot" id="liveDot"></span><span id="source">loading…</span></div>
+  <div class="replay">
+    <span class="clock" id="clock">--</span>
+    <button id="play" title="Replay the log">▶ Replay</button>
+  </div>
+</header>
+
+<main>
+  <section class="stats">
+    <div class="stat"><div class="label">Auth events</div><div class="value" id="sEvents">0</div><div class="sub" id="sRange"></div></div>
+    <div class="stat"><div class="label">Failed logins</div><div class="value fail" id="sFail">0</div><div class="sub" id="sInvalid"></div></div>
+    <div class="stat"><div class="label">Successful logins</div><div class="value ok" id="sOk">0</div><div class="sub" id="sUsers"></div></div>
+    <div class="stat"><div class="label">Incidents</div><div class="value" id="sInc">0</div><div class="sevrow" id="sSev"></div></div>
+    <div class="stat"><div class="label">Attacking IPs</div><div class="value" id="sIps">0</div><div class="sub" id="sIpsSub"></div></div>
+  </section>
+
+  <section class="card timeline">
+    <div class="card-head">
+      <h2>Activity over time</h2>
+      <div class="legend"><i class="lg ok"></i>successful <i class="lg fail"></i>failed <i class="lg inv"></i>unknown account <i class="lg incd"></i>incident opened</div>
+    </div>
+    <canvas id="tl"></canvas>
+  </section>
+
+  <section class="grid">
+    <div class="card list">
+      <div class="card-head"><h2>Incidents</h2><span class="muted" id="incCount"></span></div>
+      <div id="incidents" class="incidents"></div>
+    </div>
+    <div class="card detail" id="detail"><div class="empty">Pick an incident to see why it was raised.</div></div>
+  </section>
+
+  <section class="card risky">
+    <div class="card-head"><h2>Riskiest successful logins</h2><span class="muted">every login gets a 0–100 score with its reasons</span></div>
+    <table><thead><tr><th>Risk</th><th>When (UTC)</th><th>User</th><th>From</th><th>Why</th></tr></thead><tbody id="risky"></tbody></table>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
